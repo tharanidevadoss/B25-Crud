@@ -5,6 +5,7 @@ import { Link, useNavigate,useParams } from "react-router-dom";
 const Employee = () => {
     const navigate=useNavigate();
     const empid=useParams();
+    const [text,setText] =useState('');
   //UseState hook
   const [formData, setformData] = useState({
     username: "",
@@ -60,19 +61,33 @@ const Employee = () => {
         )
     };
     fetchdata();
+    
 
   }
   useEffect(()=>{
-    LoadEditEmpId()},[]
-  )
+    if(empid.id==undefined)
+    {
+      setText('save')
+      
+    }else{
+      setText('Update')
+      LoadEditEmpId();
+    }
+    },[]
+)
   //Save
   const handleSubmit = (e) => {
     e.preventDefault();
     if (Validate()) {
+      if(text==='save')
+      {
       axios.post(
         "https://692fc99f778bbf9e006e7b18.mockapi.io/Employee",
         formData
       );
+    }else{
+      axios.put(`https://692fc99f778bbf9e006e7b18.mockapi.io/Employee/${empid.id}`,formData)
+    }
       console.log(formData);
       setformData({username:"",email:"",password:""})
       navigate('/getemp');
@@ -137,7 +152,7 @@ const Employee = () => {
           type="submit"
           className="bg-blue-900 text-white px-4 py-2 rounded-4xl hover:bg-blue-600"
         >
-          Submit
+          {text}
         </button>
       </form>
     </div>

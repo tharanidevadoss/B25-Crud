@@ -22,7 +22,7 @@ function App() {
     <Navbar/>
     <Routes>
       <Route path='/' element={<Homee/>}/>
-      <Route path='/about' element={<About/>}/>
+      <Route path='about' element={<About/>}/>
       <Route path='/services' element={<Services/>}/>
       <Route path='/contact' element={<Contact/>}/>
       <Route path='/user' element={<User/>}/>
